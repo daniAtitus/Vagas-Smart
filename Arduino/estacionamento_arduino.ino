@@ -6,7 +6,7 @@ const int ledB = 5;
 const int ledG = 6;
 
 // Configurações do Sistema
-const String ID_VAGA = "VAGA_01";
+const String ID_VAGA = "vaga_001";
 const int DISTANCIA_LIMITE = 10; // Distância em cm para considerar a vaga ocupada
 
 // Variáveis de controle de estado
@@ -92,10 +92,10 @@ void atualizarLED(int estado) {
     digitalWrite(ledG, LOW);
     digitalWrite(ledB, LOW);
   } else if (estado == 2) {
-    // Azul: Vaga reservada
-    digitalWrite(ledR, LOW);
+    // Vermelho: Vaga reservada
+    digitalWrite(ledR, HIGH);
     digitalWrite(ledG, LOW);
-    digitalWrite(ledB, HIGH);
+    digitalWrite(ledB, LOW);
   } else {
     // Verde: Vaga livre
     digitalWrite(ledR, LOW);
