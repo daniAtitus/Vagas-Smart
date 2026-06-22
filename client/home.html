@@ -1,0 +1,350 @@
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+
+.park-root {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 16px;
+  padding: 1rem 0;
+}
+
+.park-title {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.park-title h2 {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-success);
+  background: var(--color-background-success);
+  border-radius: var(--border-radius-md);
+  padding: 3px 8px;
+}
+.live-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--color-text-success);
+  animation: pulse 1.6s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.map-panel {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-lg);
+  border: 0.5px solid var(--color-border-tertiary);
+  padding: 16px;
+  position: relative;
+}
+
+.road {
+  background: var(--color-background-tertiary);
+  border-radius: 4px;
+  position: relative;
+}
+
+.road-label {
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+  text-align: center;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 0;
+}
+
+.row-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+  width: 18px;
+  text-align: center;
+  padding-top: 6px;
+}
+
+.slots-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slot-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  flex: 1;
+}
+
+.slot {
+  aspect-ratio: 1 / 1.7;
+  border-radius: 4px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 2px;
+  transition: transform 0.12s, opacity 0.12s;
+  position: relative;
+}
+.slot:hover { transform: scale(1.08); }
+.slot:active { transform: scale(0.96); }
+
+.slot.free {
+  background: #E6F1FB;
+  border-color: #85B7EB;
+}
+.slot.occupied {
+  background: #FAECE7;
+  border-color: #F0997B;
+}
+.slot.reserved {
+  background: #FAEEDA;
+  border-color: #EF9F27;
+}
+.slot.accessible {
+  background: #EAF3DE;
+  border-color: #97C459;
+}
+.slot.selected {
+  outline: 2px solid var(--color-border-info);
+  outline-offset: 1px;
+}
+
+.car-icon {
+  width: 70%;
+  height: 55%;
+  border-radius: 2px 2px 1px 1px;
+  margin-bottom: 1px;
+}
+.slot.occupied .car-icon,
+.slot.reserved .car-icon {
+  display: block;
+}
+.slot.free .car-icon,
+.slot.accessible .car-icon {
+  display: none;
+}
+
+.slot-num {
+  font-size: 8px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+.slot.free .slot-num { color: #185FA5; }
+.slot.occupied .slot-num { color: #993C1D; }
+.slot.reserved .slot-num { color: #854F0B; }
+.slot.accessible .slot-num { color: #3B6D11; }
+
+.acc-icon {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 8px;
+  color: #3B6D11;
+}
+
+.divider-road {
+  height: 20px;
+  background: var(--color-background-tertiary);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2px 0;
+}
+.road-line {
+  width: 100%;
+  height: 1px;
+  background: repeating-linear-gradient(to right, #888 0, #888 10px, transparent 10px, transparent 20px);
+  opacity: 0.3;
+}
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.stat-card {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  border: 0.5px solid var(--color-border-tertiary);
+  padding: 10px 12px;
+  text-align: center;
+}
+.stat-value {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+}
+.stat-card.free .stat-value { color: #185FA5; }
+.stat-card.occ .stat-value { color: #993C1D; }
+
+.legend {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-lg);
+  border: 0.5px solid var(--color-border-tertiary);
+  padding: 12px;
+}
+.legend-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+  font-size: 12px;
+  color: var(--color-text-primary);
+}
+.legend-dot {
+  width: 14px; height: 20px;
+  border-radius: 3px;
+  border: 1.5px solid;
+  flex-shrink: 0;
+}
+.ld-free { background: #E6F1FB; border-color: #85B7EB; }
+.ld-occ { background: #FAECE7; border-color: #F0997B; }
+.ld-res { background: #FAEEDA; border-color: #EF9F27; }
+.ld-acc { background: #EAF3DE; border-color: #97C459; }
+
+.info-card {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-lg);
+  border: 0.5px solid var(--color-border-tertiary);
+  padding: 12px;
+  flex: 1;
+}
+.info-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+.info-empty {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  text-align: center;
+  padding: 16px 0;
+}
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 4px 0;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  color: var(--color-text-primary);
+}
+.info-row:last-child { border-bottom: none; }
+.info-row span:first-child { color: var(--color-text-secondary); }
+.info-badge {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: var(--border-radius-md);
+  font-weight: 500;
+}
+.badge-free { background: var(--color-background-info); color: var(--color-text-info); }
+.badge-occ { background: var(--color-background-danger); color: var(--color-text-danger); }
+.badge-res { background: var(--color-background-warning); color: var(--color-text-warning); }
+.badge-acc { background: var(--color-background-success); color: var(--color-text-success); }
+
+.action-btn {
+  width: 100%;
+  padding: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: var(--border-radius-md);
+  border: 0.5px solid var(--color-border-secondary);
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background 0.1s;
+}
+.action-btn:hover { background: var(--color-background-secondary); }
+.action-btn.primary {
+  background: var(--color-background-info);
+  color: var(--color-text-info);
+  border-color: var(--color-border-info);
+}
+</style>
+
+<h2 class="sr-only">Painel de estacionamento inteligente com mapa de vagas interativo</h2>
+
+<div class="park-root">
+  <div class="park-title">
+    <h2><i class="ti ti-parking" aria-hidden="true"></i> Estacionamento Central</h2>
+    <span class="live-badge"><span class="live-dot"></span>Ao vivo</span>
+  </div>
+
+  <div class="map-panel">
+    <div class="road"><div class="road-label">Entrada / Saída</div></div>
+    <div style="height:10px"></div>
+    <div class="slots-section" id="slotMap"></div>
+    <div style="height:6px"></div>
+    <div class="road"><div class="road-label">Fundo</div></div>
+  </div>
+
+  <div class="side-panel">
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card free"><div class="stat-value" id="countFree">-</div><div class="stat-label">Livres</div></div>
+      <div class="stat-card occ"><div class="stat-value" id="countOcc">-</div><div class="stat-label">Ocupadas</div></div>
+      <div class="stat-card"><div class="stat-value" id="countRes">-</div><div class="stat-label">Reservadas</div></div>
+      <div class="stat-card"><div class="stat-value" id="countAcc">-</div><div class="stat-label">Acessíveis</div></div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-title">Legenda</div>
+      <div class="legend-item"><div class="legend-dot ld-free"></div>Livre</div>
+      <div class="legend-item"><div class="legend-dot ld-occ"></div>Ocupada</div>
+      <div class="legend-item"><div class="legend-dot ld-res"></div>Reservada</div>
+      <div class="legend-item"><div class="legend-dot ld-acc"></div>Acessível (PCD)</div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-title">Vaga selecionada</div>
+      <div id="slotInfo"><div class="info-empty">Clique em uma vaga para ver os detalhes</div></div>
+    </div>
+  </div>
+</div>
