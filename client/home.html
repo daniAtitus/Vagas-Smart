@@ -1,314 +1,330 @@
-<style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: var(--font-sans); }
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estacionamento Inteligente</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/tabler-icons.min.css" />
+  <style>
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --color-text-primary: #111827;
+      --color-text-secondary: #6B7280;
+      --color-text-tertiary: #9CA3AF;
+      --color-text-info: #185FA5;
+      --color-text-success: #3B6D11;
+      --color-text-warning: #854F0B;
+      --color-text-danger: #993C1D;
+      --color-background-primary: #FFFFFF;
+      --color-background-secondary: #F9FAFB;
+      --color-background-tertiary: #F3F4F6;
+      --color-background-info: #EBF4FF;
+      --color-background-success: #EAF3DE;
+      --color-background-warning: #FAEEDA;
+      --color-background-danger: #FAECE7;
+      --color-border-secondary: #D1D5DB;
+      --color-border-tertiary: #E5E7EB;
+      --color-border-info: #85B7EB;
+      --border-radius-md: 6px;
+      --border-radius-lg: 10px;
+    }
 
-.park-root {
-  display: grid;
-  grid-template-columns: 1fr 260px;
-  gap: 16px;
-  padding: 1rem 0;
-}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-background-primary);
+      padding: 1rem;
+    }
 
-.park-title {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 4px;
-}
-.park-title h2 {
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--color-text-primary);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.live-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--color-text-success);
-  background: var(--color-background-success);
-  border-radius: var(--border-radius-md);
-  padding: 3px 8px;
-}
-.live-dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--color-text-success);
-  animation: pulse 1.6s infinite;
-}
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
 
-.map-panel {
-  background: var(--color-background-secondary);
-  border-radius: var(--border-radius-lg);
-  border: 0.5px solid var(--color-border-tertiary);
-  padding: 16px;
-  position: relative;
-}
+    .park-root {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 16px;
+      padding: 1rem 0;
+    }
 
-.road {
-  background: var(--color-background-tertiary);
-  border-radius: 4px;
-  position: relative;
-}
+    .park-title {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .park-title h2 {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-.road-label {
-  font-size: 10px;
-  color: var(--color-text-tertiary);
-  text-align: center;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  padding: 6px 0;
-}
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-text-success);
+      background: var(--color-background-success);
+      border-radius: var(--border-radius-md);
+      padding: 3px 8px;
+    }
+    .live-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--color-text-success);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
 
-.row-label {
-  font-size: 10px;
-  font-weight: 500;
-  color: var(--color-text-tertiary);
-  width: 18px;
-  text-align: center;
-  padding-top: 6px;
-}
+    .map-panel {
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-lg);
+      border: 0.5px solid var(--color-border-tertiary);
+      padding: 16px;
+    }
 
-.slots-section {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
+    .road {
+      background: var(--color-background-tertiary);
+      border-radius: 4px;
+    }
+    .road-label {
+      font-size: 10px;
+      color: var(--color-text-tertiary);
+      text-align: center;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 0;
+    }
 
-.slot-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 4px;
-}
+    .row-label {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--color-text-tertiary);
+      width: 18px;
+      text-align: center;
+      padding-top: 6px;
+    }
 
-.slots-grid {
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: 4px;
-  flex: 1;
-}
+    .slots-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .slot-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      flex: 1;
+    }
 
-.slot {
-  aspect-ratio: 1 / 1.7;
-  border-radius: 4px;
-  border: 1.5px solid transparent;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  padding-bottom: 2px;
-  transition: transform 0.12s, opacity 0.12s;
-  position: relative;
-}
-.slot:hover { transform: scale(1.08); }
-.slot:active { transform: scale(0.96); }
+    .slot {
+      aspect-ratio: 1 / 1.7;
+      border-radius: 4px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 2px;
+      transition: transform 0.12s, opacity 0.12s;
+      position: relative;
+    }
+    .slot:hover { transform: scale(1.08); }
+    .slot:active { transform: scale(0.96); }
 
-.slot.free {
-  background: #E6F1FB;
-  border-color: #85B7EB;
-}
-.slot.occupied {
-  background: #FAECE7;
-  border-color: #F0997B;
-}
-.slot.reserved {
-  background: #FAEEDA;
-  border-color: #EF9F27;
-}
-.slot.accessible {
-  background: #EAF3DE;
-  border-color: #97C459;
-}
-.slot.selected {
-  outline: 2px solid var(--color-border-info);
-  outline-offset: 1px;
-}
+    .slot.free       { background: #E6F1FB; border-color: #85B7EB; }
+    .slot.occupied   { background: #FAECE7; border-color: #F0997B; }
+    .slot.reserved   { background: #FAEEDA; border-color: #EF9F27; }
+    .slot.accessible { background: #EAF3DE; border-color: #97C459; }
+    .slot.selected   { outline: 2px solid var(--color-border-info); outline-offset: 1px; }
 
-.car-icon {
-  width: 70%;
-  height: 55%;
-  border-radius: 2px 2px 1px 1px;
-  margin-bottom: 1px;
-}
-.slot.occupied .car-icon,
-.slot.reserved .car-icon {
-  display: block;
-}
-.slot.free .car-icon,
-.slot.accessible .car-icon {
-  display: none;
-}
+    .car-icon {
+      width: 70%;
+      height: 55%;
+      border-radius: 2px 2px 1px 1px;
+      margin-bottom: 1px;
+    }
 
-.slot-num {
-  font-size: 8px;
-  font-weight: 500;
-  opacity: 0.7;
-}
-.slot.free .slot-num { color: #185FA5; }
-.slot.occupied .slot-num { color: #993C1D; }
-.slot.reserved .slot-num { color: #854F0B; }
-.slot.accessible .slot-num { color: #3B6D11; }
+    .slot-num {
+      font-size: 8px;
+      font-weight: 500;
+      opacity: 0.7;
+    }
+    .slot.free       .slot-num { color: #185FA5; }
+    .slot.occupied   .slot-num { color: #993C1D; }
+    .slot.reserved   .slot-num { color: #854F0B; }
+    .slot.accessible .slot-num { color: #3B6D11; }
 
-.acc-icon {
-  position: absolute;
-  top: 2px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 8px;
-  color: #3B6D11;
-}
+    .acc-icon {
+      position: absolute;
+      top: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 8px;
+      color: #3B6D11;
+    }
 
-.divider-road {
-  height: 20px;
-  background: var(--color-background-tertiary);
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 2px 0;
-}
-.road-line {
-  width: 100%;
-  height: 1px;
-  background: repeating-linear-gradient(to right, #888 0, #888 10px, transparent 10px, transparent 20px);
-  opacity: 0.3;
-}
+    .divider-road {
+      height: 20px;
+      background: var(--color-background-tertiary);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2px 0;
+    }
+    .road-line {
+      width: 100%;
+      height: 1px;
+      background: repeating-linear-gradient(to right, #888 0, #888 10px, transparent 10px, transparent 20px);
+      opacity: 0.3;
+    }
 
-.side-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+    /* Side panel */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
 
-.stats-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .stat-card {
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-md);
+      border: 0.5px solid var(--color-border-tertiary);
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      margin-top: 2px;
+    }
+    .stat-card.free .stat-value { color: #185FA5; }
+    .stat-card.occ  .stat-value { color: #993C1D; }
 
-.stat-card {
-  background: var(--color-background-secondary);
-  border-radius: var(--border-radius-md);
-  border: 0.5px solid var(--color-border-tertiary);
-  padding: 10px 12px;
-  text-align: center;
-}
-.stat-value {
-  font-size: 22px;
-  font-weight: 500;
-  color: var(--color-text-primary);
-  line-height: 1.2;
-}
-.stat-label {
-  font-size: 11px;
-  color: var(--color-text-secondary);
-  margin-top: 2px;
-}
-.stat-card.free .stat-value { color: #185FA5; }
-.stat-card.occ .stat-value { color: #993C1D; }
+    .legend {
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-lg);
+      border: 0.5px solid var(--color-border-tertiary);
+      padding: 12px;
+    }
+    .legend-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 12px;
+      color: var(--color-text-primary);
+    }
+    .legend-dot {
+      width: 14px; height: 20px;
+      border-radius: 3px;
+      border: 1.5px solid;
+      flex-shrink: 0;
+    }
+    .ld-free { background: #E6F1FB; border-color: #85B7EB; }
+    .ld-occ  { background: #FAECE7; border-color: #F0997B; }
+    .ld-res  { background: #FAEEDA; border-color: #EF9F27; }
+    .ld-acc  { background: #EAF3DE; border-color: #97C459; }
 
-.legend {
-  background: var(--color-background-secondary);
-  border-radius: var(--border-radius-lg);
-  border: 0.5px solid var(--color-border-tertiary);
-  padding: 12px;
-}
-.legend-title {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  margin-bottom: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 7px;
-  font-size: 12px;
-  color: var(--color-text-primary);
-}
-.legend-dot {
-  width: 14px; height: 20px;
-  border-radius: 3px;
-  border: 1.5px solid;
-  flex-shrink: 0;
-}
-.ld-free { background: #E6F1FB; border-color: #85B7EB; }
-.ld-occ { background: #FAECE7; border-color: #F0997B; }
-.ld-res { background: #FAEEDA; border-color: #EF9F27; }
-.ld-acc { background: #EAF3DE; border-color: #97C459; }
+    .info-card {
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-lg);
+      border: 0.5px solid var(--color-border-tertiary);
+      padding: 12px;
+      flex: 1;
+    }
+    .info-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .info-empty {
+      font-size: 12px;
+      color: var(--color-text-tertiary);
+      text-align: center;
+      padding: 16px 0;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 4px 0;
+      border-bottom: 0.5px solid var(--color-border-tertiary);
+      color: var(--color-text-primary);
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row span:first-child { color: var(--color-text-secondary); }
 
-.info-card {
-  background: var(--color-background-secondary);
-  border-radius: var(--border-radius-lg);
-  border: 0.5px solid var(--color-border-tertiary);
-  padding: 12px;
-  flex: 1;
-}
-.info-title {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 8px;
-}
-.info-empty {
-  font-size: 12px;
-  color: var(--color-text-tertiary);
-  text-align: center;
-  padding: 16px 0;
-}
-.info-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  padding: 4px 0;
-  border-bottom: 0.5px solid var(--color-border-tertiary);
-  color: var(--color-text-primary);
-}
-.info-row:last-child { border-bottom: none; }
-.info-row span:first-child { color: var(--color-text-secondary); }
-.info-badge {
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: var(--border-radius-md);
-  font-weight: 500;
-}
-.badge-free { background: var(--color-background-info); color: var(--color-text-info); }
-.badge-occ { background: var(--color-background-danger); color: var(--color-text-danger); }
-.badge-res { background: var(--color-background-warning); color: var(--color-text-warning); }
-.badge-acc { background: var(--color-background-success); color: var(--color-text-success); }
+    .info-badge {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: var(--border-radius-md);
+      font-weight: 500;
+    }
+    .badge-free { background: var(--color-background-info);    color: var(--color-text-info); }
+    .badge-occ  { background: var(--color-background-danger);  color: var(--color-text-danger); }
+    .badge-res  { background: var(--color-background-warning); color: var(--color-text-warning); }
+    .badge-acc  { background: var(--color-background-success); color: var(--color-text-success); }
 
-.action-btn {
-  width: 100%;
-  padding: 8px;
-  font-size: 12px;
-  font-weight: 500;
-  border-radius: var(--border-radius-md);
-  border: 0.5px solid var(--color-border-secondary);
-  background: var(--color-background-primary);
-  color: var(--color-text-primary);
-  cursor: pointer;
-  margin-top: 6px;
-  transition: background 0.1s;
-}
-.action-btn:hover { background: var(--color-background-secondary); }
-.action-btn.primary {
-  background: var(--color-background-info);
-  color: var(--color-text-info);
-  border-color: var(--color-border-info);
-}
-</style>
+    .action-btn {
+      width: 100%;
+      padding: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: var(--border-radius-md);
+      border: 0.5px solid var(--color-border-secondary);
+      background: var(--color-background-primary);
+      color: var(--color-text-primary);
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.1s;
+    }
+    .action-btn:hover { background: var(--color-background-secondary); }
+    .action-btn.primary {
+      background: var(--color-background-info);
+      color: var(--color-text-info);
+      border-color: var(--color-border-info);
+    }
+  </style>
+</head>
+<body>
 
 <h2 class="sr-only">Painel de estacionamento inteligente com mapa de vagas interativo</h2>
 
@@ -348,3 +364,285 @@ body { font-family: var(--font-sans); }
     </div>
   </div>
 </div>
+
+<script>
+  const API_BASE = 'http://10.1.25.68:8080';
+  const POLL_MS = 15_000;
+  const COLS_PER_ROW = 10;
+
+  let vagas    = [];
+  let selected = null;
+
+  
+  const ACCESSIBLE_IDS = new Set([
+  
+  ]);
+
+  function normalizar(v) {
+    let status;
+    if (ACCESSIBLE_IDS.has(v.idVaga)) status = 'accessible';
+    else if (v.ocupado)               status = 'occupied';
+    else if (v.reservado)             status = 'reserved'; 
+    else                              status = 'free';
+
+    const placa     = v.placa ?? (v.reserva?.placa ?? null);
+    const nome      = v.reserva?.nome ?? null;
+    const expiresAt = v.reserva?.expiresAt ?? null;
+
+    let since = null;
+    if (v.horario && (v.ocupado || v.reservado)) {
+      const diff = Math.max(0, Date.now() - new Date(v.horario).getTime());
+      const h = Math.floor(diff / 3_600_000);
+      const m = Math.floor((diff % 3_600_000) / 60_000);
+      since = h > 0 ? `${h}h ${m}min` : `${m}min`;
+    }
+
+    return { id: v.idVaga, status, placa, nome, since, expiresAt, _raw: v };
+  }
+
+  async function fetchVagas() {
+    try {
+      const resp = await fetch(`${API_BASE}/vagas`);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      vagas = data.map(normalizar);
+      buildMap();
+      updateStats();
+      if (selected) selectSlot(selected);
+      setStatus('ok');
+    } catch (err) {
+      console.error('[fetchVagas]', err);
+      setStatus('err');
+    }
+  }
+
+  function setStatus(state) {
+    const dot   = document.querySelector('.live-dot');
+    const badge = document.querySelector('.live-badge');
+    if (state === 'err') {
+      dot.style.background   = '#e53e3e';
+      badge.style.color      = '#e53e3e';
+      badge.style.background = '#fff1f0';
+      badge.childNodes[1].textContent = 'Offline';
+    } else {
+      dot.style.background   = '';
+      badge.style.color      = '';
+      badge.style.background = '';
+      badge.childNodes[1].textContent = 'Ao vivo';
+    }
+  }
+
+  function buildMap() {
+    const map = document.getElementById('slotMap');
+    map.innerHTML = '';
+
+    const rows = [];
+    for (let i = 0; i < vagas.length; i += COLS_PER_ROW) {
+      rows.push(vagas.slice(i, i + COLS_PER_ROW));
+    }
+
+    const rowLetters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+    rows.forEach((rowSlots, r) => {
+      const rowEl = document.createElement('div');
+      rowEl.className = 'slot-row';
+
+      const rl = document.createElement('div');
+      rl.className = 'row-label';
+      rl.textContent = rowLetters[r] ?? (r + 1);
+      rowEl.appendChild(rl);
+
+      const grid = document.createElement('div');
+      grid.className = 'slots-grid';
+
+      rowSlots.forEach(s => {
+        const el = document.createElement('div');
+        el.className = 'slot ' + s.status + (selected === s.id ? ' selected' : '');
+        el.title = s.id;
+
+        if (s.status === 'accessible') {
+          const ic = document.createElement('i');
+          ic.className = 'ti ti-wheelchair acc-icon';
+          ic.setAttribute('aria-hidden', 'true');
+          el.appendChild(ic);
+        }
+
+        if (s.status === 'occupied' || s.status === 'reserved') {
+          const car = document.createElement('div');
+          car.className = 'car-icon';
+          car.style.cssText = s.status === 'occupied'
+            ? 'background:#F0997B;border:1.5px solid #D85A30;'
+            : 'background:#EF9F27;border:1.5px solid #BA7517;';
+          el.appendChild(car);
+        }
+
+        const num = document.createElement('span');
+        num.className = 'slot-num';
+        num.textContent = s.id;
+        el.appendChild(num);
+
+        el.addEventListener('click', () => selectSlot(s.id));
+        grid.appendChild(el);
+      });
+
+      rowEl.appendChild(grid);
+      map.appendChild(rowEl);
+
+      if (r < rows.length - 1) {
+        const dr = document.createElement('div');
+        dr.className = 'divider-road';
+        dr.innerHTML = '<div class="road-line"></div>';
+        map.appendChild(dr);
+      }
+    });
+  }
+
+  function updateStats() {
+    const counts = { free: 0, occupied: 0, reserved: 0, accessible: 0 };
+    vagas.forEach(s => {
+      if (s.status === 'accessible') counts.accessible++;
+      else counts[s.status] = (counts[s.status] ?? 0) + 1;
+    });
+    document.getElementById('countFree').textContent = counts.free;
+    document.getElementById('countOcc').textContent  = counts.occupied;
+    document.getElementById('countRes').textContent  = counts.reserved;
+    document.getElementById('countAcc').textContent  = counts.accessible;
+  }
+
+  function selectSlot(id) {
+    selected = id;
+    const s = vagas.find(x => x.id === id);
+    if (!s) return;
+
+    const labels = { free: 'Livre', occupied: 'Ocupada', reserved: 'Reservada', accessible: 'Acessível' };
+    const badges = { free: 'badge-free', occupied: 'badge-occ', reserved: 'badge-res', accessible: 'badge-acc' };
+
+    let html = `
+      <div class="info-row"><span>Vaga</span><span><b>${s.id}</b></span></div>
+      <div class="info-row"><span>Status</span><span><span class="info-badge ${badges[s.status]}">${labels[s.status]}</span></span></div>
+    `;
+
+    if (s.placa)     html += `<div class="info-row"><span>Placa</span><span>${s.placa}</span></div>`;
+    if (s.nome)      html += `<div class="info-row"><span>Nome</span><span>${s.nome}</span></div>`;
+    if (s.since)     html += `<div class="info-row"><span>Tempo</span><span>${s.since}</span></div>`;
+    if (s.expiresAt) {
+      const exp = new Date(s.expiresAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      html += `<div class="info-row"><span>Expira às</span><span>${exp}</span></div>`;
+    }
+
+    if (s.status === 'free' || s.status === 'accessible') {
+      html += `<button class="action-btn primary" onclick="openReserveModal('${s.id}')">
+        <i class="ti ti-bookmark" aria-hidden="true"></i> Reservar vaga
+      </button>`;
+    } else if (s.status === 'reserved') {
+      html += `<button class="action-btn" onclick="cancelReserve('${s.id}')">
+        <i class="ti ti-bookmark-off" aria-hidden="true"></i> Cancelar reserva
+      </button>`;
+    } else if (s.status === 'occupied') {
+      html += `<button class="action-btn" onclick="typeof sendPrompt === 'function' && sendPrompt('Como posso liberar a vaga ${s.id}?')">
+        <i class="ti ti-arrow-up-right" aria-hidden="true"></i> Perguntar ao assistente ↗
+      </button>`;
+    }
+
+    document.getElementById('slotInfo').innerHTML = html;
+    buildMap();
+  }
+
+  function openReserveModal(id) {
+    document.getElementById('reserveModal')?.remove();
+
+    const modal = document.createElement('div');
+    modal.id = 'reserveModal';
+    modal.style.cssText = `
+      position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;
+      align-items:center;justify-content:center;z-index:9999;
+    `;
+    modal.innerHTML = `
+      <div style="background:var(--color-background-primary,#fff);border-radius:12px;
+                  padding:20px;width:300px;box-shadow:0 8px 32px rgba(0,0,0,.18);">
+        <div style="font-size:14px;font-weight:600;margin-bottom:14px;color:var(--color-text-primary);">
+          <i class="ti ti-bookmark"></i> Reservar vaga ${id}
+        </div>
+        <label style="font-size:12px;color:var(--color-text-secondary);">Placa do veículo *</label>
+        <input id="modalPlaca" placeholder="Ex: ABC-1234" maxlength="8"
+          style="width:100%;margin:4px 0 10px;padding:7px 10px;border-radius:6px;
+                 border:1px solid var(--color-border-secondary,#ccc);font-size:13px;outline:none;">
+        <label style="font-size:12px;color:var(--color-text-secondary);">Nome (opcional)</label>
+        <input id="modalNome" placeholder="Ex: João Silva"
+          style="width:100%;margin:4px 0 14px;padding:7px 10px;border-radius:6px;
+                 border:1px solid var(--color-border-secondary,#ccc);font-size:13px;outline:none;">
+        <div id="modalErr" style="font-size:11px;color:#c53030;margin-bottom:8px;display:none;"></div>
+        <div style="display:flex;gap:8px;">
+          <button onclick="document.getElementById('reserveModal').remove()"
+            style="flex:1;padding:8px;border-radius:6px;border:1px solid var(--color-border-secondary,#ccc);
+                   background:var(--color-background-secondary,#f5f5f5);font-size:12px;cursor:pointer;">
+            Cancelar
+          </button>
+          <button onclick="submitReserve('${id}')"
+            style="flex:1;padding:8px;border-radius:6px;border:none;
+                   background:#185FA5;color:#fff;font-size:12px;font-weight:600;cursor:pointer;">
+            Confirmar
+          </button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+    document.getElementById('modalPlaca').focus();
+  }
+
+  async function submitReserve(id) {
+    const placa = document.getElementById('modalPlaca').value.trim();
+    const nome  = document.getElementById('modalNome').value.trim();
+    const errEl = document.getElementById('modalErr');
+
+    if (!placa) {
+      errEl.textContent = 'Informe a placa do veículo.';
+      errEl.style.display = 'block';
+      return;
+    }
+
+    try {
+      const resp = await fetch(`${API_BASE}/vagas/${encodeURIComponent(id)}/reservar`, {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ placa, nome: nome || undefined }),
+      });
+
+      if (resp.status === 409) {
+        const data = await resp.json();
+        errEl.textContent = data.erro ?? 'Vaga já reservada ou ocupada.';
+        errEl.style.display = 'block';
+        return;
+      }
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+
+      document.getElementById('reserveModal').remove();
+      await fetchVagas();
+      selectSlot(id);
+    } catch (err) {
+      errEl.textContent = 'Erro ao reservar. Tente novamente.';
+      errEl.style.display = 'block';
+      console.error('[submitReserve]', err);
+    }
+  }
+
+  async function cancelReserve(id) {
+    try {
+      const resp = await fetch(`${API_BASE}/vagas/${encodeURIComponent(id)}/reservar`, {
+        method: 'DELETE',
+      });
+      if (!resp.ok && resp.status !== 404) throw new Error(`HTTP ${resp.status}`);
+      await fetchVagas();
+      selectSlot(id);
+    } catch (err) {
+      console.error('[cancelReserve]', err);
+      alert('Erro ao cancelar reserva.');
+    }
+  }
+
+  fetchVagas();
+  setInterval(fetchVagas, POLL_MS);
+</script>
+
+</body>
+</html>
