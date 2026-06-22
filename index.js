@@ -115,6 +115,15 @@ app.post('/vagas/:id/reservar', async (req, res) => {
     reservas.set(id, { placa, nome: nome ?? null, criadaEm, expiresAt });
     console.log(`[reserva] Criada: ${id} — placa: ${placa}`);
 
+    try {
+      const respRasp = await fetch(`${RASP_URL}/${id}/reservar`, { method: 'POST' });
+      if (!respRasp.ok) {
+        console.warn(`[Aviso] Falha ao enviar reserva para Raspberry Pi: HTTP ${respRasp.status}`);
+      }
+    } catch (e) {
+      console.error(`[Erro] Falha na comunicação com Raspberry Pi:`, e.message);
+    }
+
     res.status(201).json({
       idVaga:    vagaRasp.idVaga,
       ocupado:   vagaRasp.ocupado,
@@ -152,6 +161,15 @@ app.delete('/vagas/:id/reservar', async (req, res) => {
 
     reservas.delete(id);
     console.log(`[reserva] Cancelada: ${id}`);
+
+    try {
+      const respRasp = await fetch(`${RASP_URL}/${id}/reservar`, { method: 'DELETE' });
+      if (!respRasp.ok) {
+        console.warn(`[Aviso] Falha ao cancelar reserva no Raspberry Pi: HTTP ${respRasp.status}`);
+      }
+    } catch (e) {
+      console.error(`[Erro] Falha na comunicação com Raspberry Pi:`, e.message);
+    }
 
     res.json({
       idVaga:    id,
