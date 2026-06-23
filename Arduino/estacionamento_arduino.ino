@@ -88,18 +88,18 @@ float lerDistancia() {
 void atualizarLED(int estado) {
   if (estado == 1) {
     // Vermelho: Vaga ocupada
-    digitalWrite(ledR, HIGH);
-    digitalWrite(ledG, LOW);
+    digitalWrite(ledR, LOW);
+    digitalWrite(ledG, HIGH);
     digitalWrite(ledB, LOW);
   } else if (estado == 2) {
     // Vermelho: Vaga reservada
-    digitalWrite(ledR, HIGH);
-    digitalWrite(ledG, LOW);
+    digitalWrite(ledR, LOW);
+    digitalWrite(ledG, HIGH);
     digitalWrite(ledB, LOW);
   } else {
     // Verde: Vaga livre
-    digitalWrite(ledR, LOW);
-    digitalWrite(ledG, HIGH);
+    digitalWrite(ledR, HIGH);
+    digitalWrite(ledG, LOW);
     digitalWrite(ledB, LOW);
   }
 }
